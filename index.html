@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>제주도 3박 4일 여행 일정</title>
+<style>
+  :root {
+    --sea-deep: #0a4d68;
+    --sea-mid: #088395;
+    --sea-light: #05bfdb;
+    --sand: #f6f4ea;
+    --coral: #ff8c69;
+    --text-dark: #0f3057;
+    --card-bg: #ffffff;
+    --shadow: 0 6px 18px rgba(10, 77, 104, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #eaf7fb 0%, #f6f4ea 40%, #f6f4ea 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--sea-deep), var(--sea-mid) 60%, var(--sea-light));
+    color: #fff;
+    padding: 28px 20px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 70%);
+  }
+
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    margin-bottom: 22px;
+  }
+
+  .tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 4px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--sea-mid);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+
+  .tab:hover {
+    background: #eaf7fb;
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, var(--sea-mid), var(--sea-light));
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(8, 131, 149, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .day-panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .day-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--sea-deep);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .day-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--coral);
+    display: inline-block;
+  }
+
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--sea-light);
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(10, 77, 104, 0.18);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .place-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .visit-time {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--sea-mid);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .memo {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #4a6a7a;
+    line-height: 1.4;
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  .route-map-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid #dff3f7;
+    margin-bottom: 18px;
+  }
+
+  .route-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #eafcff, #ffffff);
+    flex-wrap: wrap;
+  }
+
+  .route-map-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--sea-deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .route-link-btn {
+    border: 1px solid var(--sea-mid);
+    background: #fff;
+    color: var(--sea-mid);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .route-link-btn:hover {
+    background: var(--sea-mid);
+    color: #fff;
+  }
+
+  .route-map-frame {
+    width: 100%;
+    height: 240px;
+    border: 0;
+    display: block;
+  }
+
+  @media (max-width: 400px) {
+    .route-map-frame { height: 200px; }
+  }
+
+  .stay-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #eafcff, #ffffff);
+    border: 1px solid var(--sea-light);
+    color: var(--sea-deep);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6f93a2;
+  }
+
+  .empty-state .wave {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+
+  .empty-state p {
+    margin: 4px 0;
+    font-size: 0.92rem;
+  }
+
+  .empty-state .sub {
+    font-size: 0.8rem;
+    color: #9db8c4;
+  }
+
+  @media (max-width: 400px) {
+    header h1 { font-size: 1.3rem; }
+    .tab { font-size: 0.82rem; padding: 9px 2px; }
+    .place-name { font-size: 0.98rem; }
+    .stay-banner { font-size: 0.78rem; }
+  }
+
+  .meal-section {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meal-slot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .meal-slot-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--sea-deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meal-slot-meta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--coral);
+    background: #fff1ea;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .restaurant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .restaurant-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 2px solid transparent;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .restaurant-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(10, 77, 104, 0.18);
+  }
+
+  .restaurant-card.selected {
+    border-color: var(--sea-mid);
+    background: linear-gradient(135deg, #eafcff 0%, #ffffff 60%);
+    box-shadow: 0 8px 18px rgba(8, 131, 149, 0.25);
+  }
+
+  .selected-badge {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: var(--sea-mid);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .restaurant-card.selected .selected-badge {
+    display: inline-block;
+  }
+
+  .restaurant-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+    padding-right: 74px;
+  }
+
+  .restaurant-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .closed-tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #c0522d;
+    background: #fff1ea;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .restaurant-desc {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    color: #4a6a7a;
+    line-height: 1.4;
+  }
+
+  .restaurant-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .rating-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a6a7a;
+  }
+
+  .stars {
+    position: relative;
+    display: inline-block;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: #dde3e6;
+    letter-spacing: 1px;
+  }
+
+  .stars-fg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #ffb400;
+  }
+
+  .map-btn {
+    border: 1px solid var(--sea-mid);
+    background: #fff;
+    color: var(--sea-mid);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .map-btn:hover {
+    background: var(--sea-mid);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌊 제주도 3박 4일 여행</h1>
+  <p>하루하루 일정을 카드로 확인해요</p>
+</header>
+
+<div class="container">
+  <div class="stay-banner">🏨 숙소: 조천 카힐라힐 · 7/30~8/2</div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-day="1" role="tab" aria-selected="true">1일차</button>
+    <button class="tab" data-day="2" role="tab" aria-selected="false">2일차</button>
+    <button class="tab" data-day="3" role="tab" aria-selected="false">3일차</button>
+    <button class="tab" data-day="4" role="tab" aria-selected="false">4일차</button>
+  </div>
+
+  <div id="panels"></div>
+</div>
+
+<script>
+  const schedule = {
+    1: [
+      { time: "16:10", place: "제주공항 도착", memo: "렌터카 수령 후 조천으로", mapQuery: "제주국제공항" },
+      { time: "17:15", place: "조천 카힐라힐 체크인", memo: "공항에서 25분", mapQuery: "조천 카힐라힐" },
+      { time: "17:45", place: "함덕해수욕장", memo: "숙소 5분. 일몰·저녁. 해변 앞 카페·음식점", mapQuery: "함덕해수욕장" }
+    ],
+    2: [
+      { time: "09:00", place: "만장굴", memo: "숙소 15분. 용암동굴, 내부 13~15도라 겉옷 필수", mapQuery: "만장굴" },
+      { time: "10:30", place: "월정리해변", memo: "감성 카페 거리와 예쁜 해변", mapQuery: "월정리해변" },
+      { time: "13:30", place: "성산일출봉", memo: "근처서 점심 후 입장. 정상 계단, 오후 2시 해녀 공연", mapQuery: "성산일출봉" },
+      { time: "15:30", place: "섭지코지", memo: "성산일출봉 옆 해안 산책로, 흰 등대. 이후 조천 복귀(약 50분)", mapQuery: "섭지코지" }
+    ],
+    3: [
+      { time: "10:00", place: "애월 카페거리", memo: "조천서 35분. 바다 뷰 카페에서 브런치·커피", mapQuery: "애월 카페거리" },
+      { time: "11:30", place: "한림공원", memo: "식물원·야자수·용암동굴. 1.5~2시간", mapQuery: "한림공원" },
+      { time: "13:30", place: "협재해수욕장", memo: "한림공원 바로 옆. 비양도 뷰 청록 바다, 근처서 점심", mapQuery: "협재해수욕장" },
+      { time: "15:30", place: "오설록 티뮤지엄", memo: "녹차밭·말차 디저트. 이후 조천 복귀(약 1시간)", mapQuery: "오설록 티뮤지엄" }
+    ],
+    4: [
+      { time: "07:30", place: "함덕해변 아침 산책", memo: "체크아웃 전 가볍게, 조식 정도", mapQuery: "함덕해수욕장" },
+      { time: "08:20", place: "공항으로 출발", memo: "조천서 25분", mapQuery: "제주국제공항" },
+      { time: "10:30", place: "김포행 비행기" }
+    ]
+  };
+
+  const meals = {
+    1: [
+      {
+        slot: "저녁", area: "함덕", meta: "숙소 5분 · 12:00~23:00",
+        restaurants: [
+          { name: "함덕흑돼지우돈향", desc: "흑돼지구이+고등어쌈밥, 함덕해변 뷰", rating: 4.6, mapQuery: "함덕흑돼지우돈향" }
+        ]
+      }
+    ],
+    2: [
+      {
+        slot: "점심", area: "성산", meta: "한 곳 선택",
+        restaurants: [
+          { name: "성산일출봉 해송갈치전문", desc: "갈치 세트·성게미역국·버터전복", rating: 4.9, mapQuery: "성산일출봉 해송갈치전문", closed: "월 휴무" },
+          { name: "바다풍경", desc: "통갈치구이 테이블 손질, 일출봉 뷰", rating: 4.0, mapQuery: "바다풍경 성산 갈치", closed: "수 휴무" },
+          { name: "제주뚝배기", desc: "해물뚝배기, 태블릿 주문·할랄", rating: 3.9, mapQuery: "제주뚝배기 성산" }
+        ]
+      }
+    ],
+    3: [
+      {
+        slot: "점심", area: "협재", meta: "한 곳 선택",
+        restaurants: [
+          { name: "돌갱이네집", desc: "해물라면·전복죽·해물파전 세트", rating: 4.4, mapQuery: "돌갱이네집 협재" },
+          { name: "바다해찬", desc: "회·고등어회, 밤 11시까지", rating: 4.2, mapQuery: "바다해찬 한림" },
+          { name: "협재해녀의집", desc: "해변 앞 뷰, 해물라면", rating: 3.3, mapQuery: "협재해녀의집" }
+        ]
+      },
+      {
+        slot: "저녁", area: "애월", meta: "한 곳 선택",
+        restaurants: [
+          { name: "청초수물회 제주점", desc: "물회·전복죽, 바다·노을 뷰", rating: 4.6, mapQuery: "청초수물회 제주점" },
+          { name: "고내회집", desc: "자연산 회·고등어회, 가성비", rating: 4.3, mapQuery: "고내회집 애월" }
+        ]
+      }
+    ],
+    4: []
+  };
+
+  // key: "day-slotIndex" -> selected restaurant index
+  const selectedRestaurants = {};
+
+  const panelsContainer = document.getElementById("panels");
+  const tabs = document.querySelectorAll(".tab");
+
+  function starsHtml(rating) {
+    const pct = Math.max(0, Math.min(100, (rating / 5) * 100));
+    return `
+      <span class="stars">
+        <span class="stars-bg">★★★★★</span>
+        <span class="stars-fg" style="width:${pct}%">★★★★★</span>
+      </span>`;
+  }
+
+  function restaurantCardHtml(day, slotIdx, rIdx, r) {
+    const key = `${day}-${slotIdx}`;
+    const isSelected = selectedRestaurants[key] === rIdx;
+    return `
+      <div class="restaurant-card${isSelected ? " selected" : ""}" data-day="${day}" data-slot="${slotIdx}" data-idx="${rIdx}">
+        <span class="selected-badge">✔ 선택됨</span>
+        <div class="restaurant-top">
+          <span class="restaurant-name">${r.name}</span>
+          ${r.closed ? `<span class="closed-tag">${r.closed}</span>` : ""}
+        </div>
+        <p class="restaurant-desc">${r.desc}</p>
+        <div class="restaurant-bottom">
+          <span class="rating-wrap">${starsHtml(r.rating)} ${r.rating.toFixed(1)}</span>
+          <button type="button" class="map-btn" data-query="${r.mapQuery}">🗺 지도에서 보기</button>
+        </div>
+      </div>`;
+  }
+
+  function mealSectionHtml(day, daySlots) {
+    let html = `<div class="meal-section">`;
+    daySlots.forEach((slot, slotIdx) => {
+      html += `
+        <div class="meal-slot">
+          <div class="meal-slot-header">
+            <span class="meal-slot-title">🍽 ${day}일차 ${slot.slot} · ${slot.area}</span>
+            ${slot.meta ? `<span class="meal-slot-meta">${slot.meta}</span>` : ""}
+          </div>
+          <div class="restaurant-list">
+            ${slot.restaurants.map((r, rIdx) => restaurantCardHtml(day, slotIdx, rIdx, r)).join("")}
+          </div>
+        </div>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  function routeStops(day) {
+    return (schedule[day] || []).filter(item => item.mapQuery).map(item => item.mapQuery);
+  }
+
+  function routeMapHtml(day) {
+    const stops = routeStops(day);
+    if (stops.length < 2) return "";
+
+    const encoded = stops.map(encodeURIComponent);
+    const embedSrc = `https://www.google.com/maps?saddr=${encoded[0]}&daddr=${encoded.slice(1).join("+to:")}&output=embed`;
+
+    const origin = encoded[0];
+    const destination = encoded[encoded.length - 1];
+    const waypoints = encoded.slice(1, -1).join("|");
+    let linkUrl = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}&travelmode=driving`;
+    if (waypoints) linkUrl += `&waypoints=${waypoints}`;
+
+    return `
+      <div class="route-map-card">
+        <div class="route-map-header">
+          <span class="route-map-title">🗺 오늘의 동선</span>
+          <button type="button" class="route-link-btn" data-url="${linkUrl}">새 탭에서 길찾기</button>
+        </div>
+        <iframe class="route-map-frame" src="${embedSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>`;
+  }
+
+  function renderDay(day) {
+    const items = schedule[day] || [];
+    const daySlots = meals[day] || [];
+    let html = `<div class="day-panel active"><h2 class="day-title">${day}일차 일정</h2>`;
+    html += routeMapHtml(day);
+
+    if (items.length === 0 && daySlots.length === 0) {
+      html += `
+        <div class="empty-state">
+          <div class="wave">🏝️</div>
+          <p>아직 등록된 일정이 없어요</p>
+          <p class="sub">${day}일차 계획을 채워보세요</p>
+        </div>`;
+    } else {
+      if (items.length > 0) {
+        html += `<div class="card-list">`;
+        items.forEach(item => {
+          html += `
+            <div class="card">
+              <div class="card-header">
+                <span class="place-name">${item.place}</span>
+                <span class="visit-time">${item.time}</span>
+              </div>
+              ${item.memo ? `<p class="memo">${item.memo}</p>` : ""}
+              ${item.mapQuery ? `
+                <div class="card-actions">
+                  <button type="button" class="map-btn" data-query="${item.mapQuery}">🗺 지도에서 보기</button>
+                </div>` : ""}
+            </div>`;
+        });
+        html += `</div>`;
+      }
+      if (daySlots.length > 0) {
+        html += mealSectionHtml(day, daySlots);
+      }
+    }
+
+    html += `</div>`;
+    panelsContainer.innerHTML = html;
+    attachRestaurantHandlers(day);
+  }
+
+  function attachRestaurantHandlers(day) {
+    panelsContainer.querySelectorAll(".restaurant-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const d = card.dataset.day;
+        const slotIdx = card.dataset.slot;
+        const rIdx = Number(card.dataset.idx);
+        const key = `${d}-${slotIdx}`;
+        selectedRestaurants[key] = selectedRestaurants[key] === rIdx ? undefined : rIdx;
+        renderDay(day);
+      });
+    });
+
+    panelsContainer.querySelectorAll(".map-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const query = btn.dataset.query;
+        const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        window.open(url, "_blank", "noopener");
+      });
+    });
+
+    panelsContainer.querySelectorAll(".route-link-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.open(btn.dataset.url, "_blank", "noopener");
+      });
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      renderDay(tab.dataset.day);
+    });
+  });
+
+  renderDay(1);
+</script>
+
+</body>
+</html>
